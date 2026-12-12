@@ -1,0 +1,30 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Film împreună</title><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg">
+<style>
+:root{color-scheme:dark}body{margin:0;background:#0d0b14;color:#eeeaf6;font:15px/1.4 system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:16px}h1{font-size:1.6rem}[hidden]{display:none!important}
+input,button,select{font:inherit;color:inherit;background:#1c1829;border:1px solid #3a3352;border-radius:8px;padding:9px 12px}
+button{cursor:pointer}button.go{background:#7c4dff;border-color:#7c4dff}.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+.stage{display:grid;grid-template-columns:1fr 260px;gap:12px}video{width:100%;background:#000;border-radius:10px}
+#film{aspect-ratio:16/9}#cams figure{margin:0 0 8px}figcaption{font-size:.85rem}#seek{flex:1}
+#embed:not(:empty){aspect-ratio:16/9}#embed div,#embed iframe{width:100%;height:100%;border:0}#log{max-height:180px;overflow:auto}.fly{position:fixed;bottom:20px;font-size:3rem;animation:fly 2s forwards;pointer-events:none}@keyframes fly{to{transform:translateY(-60vh);opacity:0}}
+.cinema #top,.cinema #extra{display:none}.cinema main{max-width:none}
+@media(max-width:800px){.stage{grid-template-columns:1fr}#cams{display:grid;grid-template-columns:1fr 1fr;gap:8px}}
+</style></head><body><main>
+<section id="lobby"><h1>🎬 Film împreună</h1><p>Filmele sunt mai frumoase împreună.</p>
+<div class="row"><input id="name" placeholder="Numele tău" maxlength="30"><input id="pw" type="password" placeholder="Parolă (opțional)"></div>
+<div class="row"><button class="go" id="create">Creează o sală</button><input id="code" placeholder="Codul sălii" maxlength="10"><button id="join">Intră în sală</button></div></section>
+<section id="room" hidden>
+<div class="row" id="top"><b id="roomCode"></b><button id="invite">Copiază invitația</button><button id="qrBtn">Cod QR</button><img id="qr" alt="Cod QR pentru invitație" hidden><button id="leave">Ieși din sală</button></div>
+<div class="stage"><div><video id="film" playsinline></video><div id="embed"></div>
+<button class="go" id="unlock" hidden>Apasă pentru a porni filmul</button>
+<div class="row"><button id="play">Redă</button><button id="back">−10 s</button><button id="fwd">+10 s</button><input id="seek" type="range" min="0" value="0" step="0.1" aria-label="Poziție"><span id="clock"></span></div>
+<div class="row"><select id="rate" aria-label="Viteză"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option></select><input id="vol" type="range" max="1" step="0.05" value="1" aria-label="Volum film"><button id="resync">Resincronizează</button><button id="cinema">Mod cinema</button><span id="sync"></span></div>
+<div id="extra"><div class="row"><input id="url" placeholder="YouTube, Vimeo, MP4, HLS, DASH" size="34"><button id="load">Încarcă</button></div>
+<div class="row"><label>Film local <input id="file" type="file" accept="video/*"></label><label>Subtitrări <input id="subs" type="file" accept=".srt,.vtt"></label></div></div></div>
+<div id="cams"><figure><video id="self" autoplay playsinline muted></video><figcaption>Tu</figcaption></figure></div></div>
+<div class="row"><button id="mic">Oprește microfonul</button><button id="cam">Oprește camera</button><button id="screen">Partajează ecranul</button></div>
+<div class="row"><select id="camSel" aria-label="Camera"></select><select id="micSel" aria-label="Microfon"></select><select id="quality" aria-label="Calitate video"><option value="360">360p</option><option value="480">480p</option><option value="720">720p</option><option value="1080">1080p</option></select></div>
+<div id="people"></div><div class="row" id="reactions"></div><div id="log" aria-live="polite"></div>
+<div class="row"><input id="text" placeholder="Scrie un mesaj" maxlength="500"><button id="send">Trimite</button></div></section>
+<p id="msg" role="status"></p></main>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script></body></html>
